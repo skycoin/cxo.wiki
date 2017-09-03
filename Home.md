@@ -5,7 +5,7 @@ Welcome to the CXO wiki!
 
 # Table of content
 
-- [Brief Intor](Brief-Intro)
+- [Brief Intro](Brief-Intro)
 - [Get Started](Get-Started)
 - [Development](Develpment)
   - [data](data)
