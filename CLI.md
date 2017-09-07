@@ -20,10 +20,13 @@ Command-line flas are:
   peer
 - `connect <address>` - connect to node with given address
 - `disconnect <address>` - disconnect from given address
-- `connections` - list all connections, in the list "-->" means that this
-  connection is incoming and "<--" means that this connection is outgoing; (✓)
-  means that connection is established, and (⌛) means that this connection is
-  establishing
+- `connections` - list all connections, in the list
+  - direction
+    -  "-->" means that this connection is incoming
+    -  "<--" means that this connection is outgoing
+  - status
+    - (✓) means that connection is established
+    - (⌛) means that this connection is establishing
 - `incoming connections` - list all incoming connections
 - `outgoing connections` - list all outgoing connections
 - `connection <address>` - list feeds of given connection
