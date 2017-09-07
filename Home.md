@@ -12,7 +12,7 @@ Welcome to the CXO wiki!
   - [skyobject](skyobject)
   - [node](node)
   - [CLI](CLI)
-- [Binary Internals](Binary-Internals)
+- [Binary Internals](Binay-Internals)
   - [Data Encoding](Data-Encoding)
   - [Schema Encoding](Schema-Encoding)
   - [Root Encoding](Root-Encoding)
