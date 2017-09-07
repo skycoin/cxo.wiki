@@ -13,6 +13,10 @@ Welcome to the CXO wiki!
   - [node](node)
   - [CLI](CLI)
 - [Binary Internals](Binary-Internals)
+  - [Data Encoding](Data-Encoding)
+  - [Schema Encoding](Schema-Encoding)
+  - [Root Encoding](Root-Encoding)
+  - [Network Protocols](Network-Protocols)
 - [Examples](Examples)
 
 ---
