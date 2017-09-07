@@ -1,4 +1,5 @@
 - [Data Encoding](Data-Encoding)
+- [References Encoding](References-Encoding)
 - [Schema Encoding](Schema-Encoding)
 - [Root Encoding](Root-Encoding)
 - [Network Protocols](Network-Protocols)
