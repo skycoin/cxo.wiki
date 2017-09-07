@@ -11,7 +11,7 @@ Welcome to the CXO wiki!
   - [data](data)
   - [skyobject](skyobject)
   - [node](node)
-  - [cli](cli)
+  - [CLI](CLI)
 - [Examples](Examples)
 
 ---
