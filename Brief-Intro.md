@@ -1,7 +1,7 @@
 ### How It Wroks
 
 So, there is an owner who want to publicate something. This man creates feed,
-and adds a Root (R1) obejct to this feed. The Root refers to another obejcts.
+and adds a Root (R1) object to this feed. The Root refers to another objects.
 It's tree of any objects. The tree is immutable and object are immutable too.
 But the owner can update the tree publishing new version of the Root (R2).
 This root is based on previous version. This R2 is replacement for the R1.
@@ -38,12 +38,12 @@ encoding and decoding. E.g. the `User` will point to some encoded `Bio`.
 
 And if this `Bio` has been changed, then the `User` have to be changed too.
 And the owner, who want to share this information, creates feed. Creates Root
-obejct. Attaches actual instance of `User` to the `Root`. Signs the `Root` and
+object. Attaches actual instance of `User` to the `Root`. Signs the `Root` and
 publishes it. And when the owner want to update this information, he publishes
 new version of this `Root`.
 
-Thus, the `Root` can point to many objects. But, updating one obejct, we
-updates only one branch of the objects tree. All other obejcts already
+Thus, the `Root` can point to many objects. But, updating one object, we
+updates only one branch of the objects tree. All other objects already
 replicated by peers.
 
 Trusting. The owner has secret key, and feed is public key based
