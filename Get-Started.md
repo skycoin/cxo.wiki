@@ -3,6 +3,12 @@ Get Started
 
 The CXO is low-level library and it' designed to build applications on top of it.
 
+- [Base](#base)
+  - [Owner and feed](#owner-and-feed)
+    - [Signature](#signature)
+  - [How a feed looks like](#how-a-feed-looks-like)
+    - [Schema and data](#schema-and-data)
+
 # Base
 
 If there is some data you want to share and to update it time-to-time. And if you want to replicate the data
@@ -55,7 +61,7 @@ update his feed, then the owner update the Root. E.g. he creates new version of 
 
 CXO never cares about "old" Root objects replicating only latest Root of a feed. And end-user (developer, an application over CXO) should care about updating speed. If an owner generate Root objects very often, then all related CXO nodes those replicate his feed can allocate many resources. Best way is: update after most related nodes finish replicating previous Root object. This way every related node will keep all previous Root objects (history) and application have to remove them by needs to release space. Fox example, keeping only 100 latest Root objects. Or keeping only latest one.
 
-### Schema of data
+### Schema and data
 
 An average Root points to shared objects (also, it can be empty). To be able to decode this object and traverse objects tree, these closest to Root objects, has references to schema. And the Root points to registry of all possible schema of the tree. An object is a structure. And schema of an object keeps information about schema of a field (if field is type of reference). Thus, nested objects don't have references to schema, but schema of these objects do.
 
