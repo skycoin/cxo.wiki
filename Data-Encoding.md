@@ -67,8 +67,7 @@ should be encoded to
 
 ```
 [4 byte of the Age]
-[4 byte of the Name length]
-[the name in person]
+[4 byte of the Name length][the Name in person]
 ```
 
 That's all about data
