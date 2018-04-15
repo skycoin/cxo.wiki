@@ -1,4 +1,0 @@
-- [data](data)
-- [skyobject](skyobject)
-- [node](node)
-- [CLI](CLI)
