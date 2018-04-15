@@ -60,3 +60,5 @@ CXO never cares about "old" Root objects replicating only latest Root of a feed.
 An average Root points to shared objects (also, it can be empty). To be able to decode this object and traverse objects tree, these closest to Root objects, has references to schema. And the Root points to registry of all possible schema of the tree. An object is a structure. And schema of an object keeps information about schema of a field (if field is type of reference). Thus, nested objects don't have references to schema, but schema of these objects do.
 
 [[https://github.com/skycoin/cxo/blob/master/imgs/cxo_root_tree.png|alt=cxo sharing]]
+
+A reference is hash that points to encoded object (hash of the encoded object, actually). If a reference points to many objects, then Merkle-tree used.
