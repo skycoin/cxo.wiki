@@ -10,6 +10,8 @@ The CXO is low-level library and it' designed to build applications on top of it
     - [Schema and data](#schema-and-data)
   - [Subscribe and replicate](#subscribe-and-replicate)
     - [Discovery server](#discovery-server)
+    - [Preview](#preview)
+- [Deep](#deep)
 
 # Base
 
@@ -103,3 +105,11 @@ A CXO node have to subscribe to a feed to receive updates and get latest known R
 ##### Discovery server
 
 There is a way to join swarm of CXO nodes using discovery server that connects nodes between depending on interests.
+
+##### Preview
+
+There is a way to preview a feed without subscription. Just get latest Root of the feed.
+
+# Deep
+
+(under construction)
