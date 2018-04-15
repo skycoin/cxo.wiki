@@ -1,3 +1,59 @@
 Get Started
 ===========
 
+The CXO is low-level library and it' designed to build applications on top of it.
+
+# Base
+
+If there is some data you want to share and to update it time-to-time. And if you want to replicate the data
+using many machines (servers and peers), then CXO is for you. But CXO based on blockchain and there are not some
+data types (like hash-tables).
+
+## Owner and feed
+
+Owner is someone who want to share something. Owner described by secret key. And related public key is feed shared by
+the Owner. So. A man can share many feeds, and every feed described by public key with related secret key.
+
+<details>
+<summary>What is public key and secret key in code?</summary>
+
+```go
+import (
+    "github.com/skycoin/skycoin/src/cipher"
+)
+
+// [...]
+
+func someFunc() {
+    var feed, owner = cipher.GenerateKeyPair() // random
+    // stuff
+}
+```
+
+##### Docs
+
+- [cipher.PubKey](https://godoc.org/github.com/skycoin/skycoin/src/cipher#PubKey)
+- [cipher.SecKey](https://godoc.org/github.com/skycoin/skycoin/src/cipher#SecKey)
+- [cipher.GenerateKeyPair](https://godoc.org/github.com/skycoin/skycoin/src/cipher#GenerateKeyPair)
+- [cipher.GenerateDeterministicKeyPair](https://godoc.org/github.com/skycoin/skycoin/src/cipher#GenerateDeterministicKeyPair)
+
+</details>
+
+##### Signature
+
+And while an Owner share some data, he sign the data using his secret key. And everyone who receive the data
+can check the signature and be sure that the data comes from the Owner (the recipient knows the public key,
+because a feed is a public key).
+
+## How a feed looks like
+
+A feed based on Root objects. A Root keeps references to objects to share. And this objects can be any. And this objects can keep references to another objects, etc, etc. But the Root is root of the objects tree. And a CXO node
+send Root object to subscribers, then the subscribers request related objects to get entire tree. If owner wants to
+update his feed, then the owner update the Root. E.g. he creates new version of feed - new Root.
+
+[[https://github.com/skycoin/cxo/blob/master/imgs/cxo_sharing.gif|alt=cxo sharing]]
+
+CXO never cares about "old" Root objects replicating only latest Root of a feed. And end-user (developer, an application over CXO) should care about updating speed. If an owner generate Root objects very often, then all related CXO nodes those replicate his feed can allocate many resources. Best way is: update after most related nodes finish replicating previous Root object. This way every related node will keep all previous Root objects (history) and application have to remove them by needs to release space. Fox example, keeping only 100 latest Root objects. Or keeping only latest one.
+
+### Schema of data
+
