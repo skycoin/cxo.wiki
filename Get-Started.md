@@ -8,6 +8,8 @@ The CXO is low-level library and it' designed to build applications on top of it
     - [Signature](#signature)
   - [How a feed looks like](#how-a-feed-looks-like)
     - [Schema and data](#schema-and-data)
+  - [Subscribe and replicate](#subscribe-and-replicate)
+    - [Discovery server](#discovery-server)
 
 # Base
 
@@ -68,3 +70,36 @@ An average Root points to shared objects (also, it can be empty). To be able to 
 [[https://github.com/skycoin/cxo/blob/master/imgs/cxo_root_tree.png|alt=cxo sharing]]
 
 A reference is hash that points to encoded object (hash of the encoded object, actually). If a reference points to many objects, then Merkle-tree used.
+
+## Subscribe and replicate
+
+A CXO node have to subscribe to a feed to receive updates and get latest known Root objects (with all related objects, actually). Thus, a CXO node have to know: IP address of a node that replicates wanted feed, and the feed.
+
+<details>
+  <summary>code example</summary>
+
+```go
+        // n          - our CXO node
+        // pk         - public key of wanted feed
+        // [::1]:8087 - IP address of node that replicate the feed
+
+	// connect
+
+	var conn *node.Conn
+	if conn, err = n.TCP().Connect("[::1]:8087"); err != nil {
+		log.Fatal(err)
+	}
+
+	// subscribe
+
+	if err = conn.Subscribe(pk); err != nil {
+		log.Fatal(err)
+	}
+
+```
+
+</details>
+
+##### Discovery server
+
+There is a way to join swarm of CXO nodes using discovery server that connects nodes between depending on interests.
