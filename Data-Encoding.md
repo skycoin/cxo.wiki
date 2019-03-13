@@ -1,3 +1,5 @@
+Encoding using the [Skycoin Binary Encoding Format](https://github.com/skycoin/skycoin/wiki/Skycoin-Binary-Encoding-Format)
+
 ## Data
 
 ### Int, Uint
